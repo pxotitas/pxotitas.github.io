@@ -66,3 +66,13 @@
 .hero h1>.title-line-primary{color:var(--ink);font-weight:590}
 .hero h1>.title-line-secondary{color:#85858b;font-weight:500}
 @media(prefers-reduced-motion:reduce){.js-motion [data-type-reveal]{opacity:1;transform:none;clip-path:none}}
+
+/* Keep the transition from selected work to the gallery intentional. */
+.work{padding-bottom:40px}
+.art.section-card{padding-top:40px}
+.art .section-heading{margin-bottom:32px}
+@media(max-width:600px){
+  .work{padding-bottom:24px}
+  .art.section-card{padding-top:24px}
+  .art>.section-heading{margin-bottom:24px}
+}

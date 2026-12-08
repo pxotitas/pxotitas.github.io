@@ -292,7 +292,7 @@ function App(){
      (entry.target as HTMLElement).classList.add("is-revealed");
      revealObserver?.unobserve(entry.target);
     });
-   },{threshold:0.12,rootMargin:"0px 0px -48px 0px"});
+   },{threshold:0.01,rootMargin:"0px 0px -48px 0px"});
    targets.forEach((target,index)=>{
     target.style.setProperty("--reveal-delay",String(Math.min(index%5,4)*75)+"ms");
     revealObserver?.observe(target);

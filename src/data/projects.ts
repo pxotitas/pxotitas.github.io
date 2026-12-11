@@ -15,6 +15,7 @@ export const featuredProject = {
 };
 
 export const handmadeProjects: HandmadeProject[] = [
+  { name: "Octopus", blurb: "a cozy Material 3 desktop shell for niri.", stack: "Rust · GTK4", href: "https://github.com/pxotitas/octopus" },
   { name: "Rusted Light", blurb: "a quick little launcher for Linux.", stack: "Rust · GTK4", href: "https://github.com/pxotitas/rusted-light" },
   { name: "Chloe's design hub", blurb: "a growing home for creative tools.", stack: "early exploration", href: "https://github.com/pxotitas/chloe-s-design-hub" },
 ];

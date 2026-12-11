@@ -38,7 +38,7 @@ const external = props.href?.startsWith("http");
   height: 40px;
   padding: 0 var(--space-5);
   border: 0;
-  border-radius: var(--shape-full);
+  border-radius: 20px;
   font: var(--type-label-l);
   text-decoration: none;
   white-space: nowrap;

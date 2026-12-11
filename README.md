@@ -6,7 +6,7 @@ Personal site of Chloe (pxotitas). Material 3 in yellow tones, with Coral Glasse
 
 - Vue 3 + TypeScript (SFCs)
 - Vite multi-page build (each page is a real HTML file)
-- Plain CSS with Material 3 tokens (`src/styles/colors.css` is generated with `@material/material-color-utilities`, SchemeVibrant, seed `#ffc83d`, light and dark)
+- Plain CSS with Material 3 tokens (`src/styles/colors.css` is generated with `@material/material-color-utilities`, SchemeVibrant, seed `#ffc83d`, light only)
 - Google Sans Flex (Fontsource) and Material Symbols Rounded (inlined SVGs)
 - Cross-document view transitions between pages
 - GitHub Pages deployment through GitHub Actions

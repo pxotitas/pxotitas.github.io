@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import AppShell from "../components/AppShell.vue";
-import CoralFrame from "../components/CoralFrame.vue";
+import RoundFrame from "../components/RoundFrame.vue";
 import MdIcon from "../components/MdIcon.vue";
-import ToolGrid from "../components/ToolGrid.vue";
+import ToolDock from "../components/ToolDock.vue";
 import { interests, profileRows } from "../data/profile";
 
 const picked = ref(0);
@@ -33,7 +33,7 @@ const picked = ref(0);
       <div class="likes enter" style="--i: 4">
         <div class="likes-head">
           <h2>things i like</h2>
-          <CoralFrame src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" :size="88" shape="round" />
+          <RoundFrame src="/assets/things-i-like.png" alt="a very happy dog" />
         </div>
         <div class="chips" role="group" aria-label="Things Chloe likes">
           <button
@@ -48,15 +48,17 @@ const picked = ref(0);
             {{ item.label }}
           </button>
         </div>
-        <Transition name="swap" mode="out-in">
-          <p :key="picked" class="caption" aria-live="polite">{{ interests[picked].caption }}</p>
-        </Transition>
+        <div class="captions" aria-live="polite">
+          <p v-for="(item, index) in interests" :key="item.label" class="caption" :class="{ shown: picked === index }" :aria-hidden="picked !== index">
+            {{ item.caption }}
+          </p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <h2>languages, tools and a few creative companions</h2>
-      <ToolGrid />
+      <ToolDock />
     </section>
   </AppShell>
 </template>
@@ -173,25 +175,24 @@ h2 {
   box-shadow: none;
 }
 
-.caption {
-  min-height: 3em;
-  font: var(--type-body-l);
+.captions {
+  display: grid;
 }
 
-.swap-enter-active,
-.swap-leave-active {
+.caption {
+  grid-area: 1 / 1;
+  font: var(--type-body-l);
+  opacity: 0;
+  translate: 0 6px;
   transition:
     opacity var(--dur-short) var(--ease-standard),
     translate var(--dur-medium) var(--ease-emphasized-decel);
 }
 
-.swap-enter-from {
-  opacity: 0;
-  translate: 0 6px;
-}
-
-.swap-leave-to {
-  opacity: 0;
+.caption.shown {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 60ms;
 }
 
 .section {

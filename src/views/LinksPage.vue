@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppShell from "../components/AppShell.vue";
-import CoralFrame from "../components/CoralFrame.vue";
+import MorphShape from "../components/MorphShape.vue";
 import CopyHandle from "../components/CopyHandle.vue";
 import MdIcon from "../components/MdIcon.vue";
 import { socialLinks } from "../data/links";
@@ -14,7 +14,7 @@ import { socialLinks } from "../data/links";
         <p class="lead enter" style="--i: 1">for a project, a collab, or just a hello. Discord is the fastest way to reach me.</p>
         <div class="enter" style="--i: 2"><CopyHandle /></div>
       </div>
-      <CoralFrame class="enter" style="--i: 1" src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" :size="200" />
+      <MorphShape class="enter" style="--i: 1" src="/assets/contact-pat.gif" alt="a hand patting someone on the head" :size="220" :ring="6" />
     </section>
 
     <section class="section">

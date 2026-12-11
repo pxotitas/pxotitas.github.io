@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",
+    "marked": "^18.4.1",
     "vue": "^3.5.0"
   },
   "devDependencies": {

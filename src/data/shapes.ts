@@ -1,6 +1,8 @@
 // Shapes inspired by the Material 3 expressive shape set, drawn as polar curves.
 // Every shape has the same number of points, so CSS can morph clip-path between them.
 const POINTS = 96;
+// leaves room for the spring overshoot so morphs never get cut by the box
+const INSET = 45;
 
 type Radius = (angle: number) => number;
 
@@ -40,8 +42,8 @@ export function clipPath(name: ShapeName, rotation = 0): string {
   const max = Math.max(...samples.map((sample) => sample.r));
   const turn = (rotation * Math.PI) / 180;
   const points = samples.map(({ angle, r }) => {
-    const x = 50 + 50 * (r / max) * Math.cos(angle + turn);
-    const y = 50 + 50 * (r / max) * Math.sin(angle + turn);
+    const x = 50 + INSET * (r / max) * Math.cos(angle + turn);
+    const y = 50 + INSET * (r / max) * Math.sin(angle + turn);
     return `${x.toFixed(2)}% ${y.toFixed(2)}%`;
   });
   return `polygon(${points.join(", ")})`;

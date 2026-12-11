@@ -1,0 +1,35 @@
+.curtain,
+html.curtain-pending body::after {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 96px;
+  z-index: 9;
+  height: calc(100vh + 180px);
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(180deg, #fff1c2 0%, #ffe08a 38%, #ffcf4a 72%, #f2b705 100%);
+  box-shadow: 0 18px 40px rgb(120 90 0 / 0.18);
+}
+
+.curtain {
+  transform: translateY(-100%);
+  will-change: transform, border-radius;
+}
+
+.curtain.full {
+  left: 0;
+  z-index: 40;
+}
+
+html.curtain-pending body::after {
+  content: "";
+}
+
+@media (max-width: 720px) {
+  .curtain,
+  html.curtain-pending body::after {
+    left: 0;
+  }
+}

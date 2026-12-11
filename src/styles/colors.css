@@ -1,4 +1,5 @@
-/* generated with @material/material-color-utilities, SchemeVibrant, seed #ffc83d */
+/* generated with @material/material-color-utilities, SchemeVibrant, seed #ffc83d.
+   dark mode keeps the vibrant accents and swaps the neutrals for greige tones (hue 95, chroma 4). */
 :root {
   color-scheme: light;
   --md-primary: #785a00;
@@ -33,6 +34,44 @@
   --md-inverse-primary: #f9bd00;
   --md-outline: #82765f;
   --md-outline-variant: #d4c5aa;
+  --md-shadow: #000000;
+  --md-scrim: #000000;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --md-primary: #f9bd00;
+  --md-on-primary: #3f2e00;
+  --md-primary-container: #5b4300;
+  --md-on-primary-container: #ffdf9c;
+  --md-secondary: #d7c68d;
+  --md-on-secondary: #3a3005;
+  --md-secondary-container: #51461a;
+  --md-on-secondary-container: #f4e2a7;
+  --md-tertiary: #d0c97d;
+  --md-on-tertiary: #353100;
+  --md-tertiary-container: #4d4808;
+  --md-on-tertiary-container: #ede596;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+  --md-surface: #2a2822;
+  --md-on-surface: #eee7de;
+  --md-surface-variant: #56503e;
+  --md-on-surface-variant: #cfc6af;
+  --md-surface-container-lowest: #201d18;
+  --md-surface-container-low: #312e28;
+  --md-surface-container: #37342e;
+  --md-surface-container-high: #403d37;
+  --md-surface-container-highest: #4c4942;
+  --md-surface-dim: #24211c;
+  --md-surface-bright: #4e4b44;
+  --md-inverse-surface: #e8e2d9;
+  --md-inverse-on-surface: #37342e;
+  --md-inverse-primary: #785a00;
+  --md-outline: #9d9581;
+  --md-outline-variant: #605947;
   --md-shadow: #000000;
   --md-scrim: #000000;
 }

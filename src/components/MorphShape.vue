@@ -95,7 +95,7 @@ img {
 .ring,
 img {
   transition:
-    clip-path var(--dur-long) var(--ease-spring),
+    clip-path var(--dur-long) var(--ease-snappy),
     scale var(--dur-short) var(--ease-standard);
 }
 

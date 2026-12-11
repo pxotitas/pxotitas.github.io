@@ -1,3 +1,5 @@
+export const avatarUrl = "https://github.com/pxotitas.png?size=256";
+
 export const profileRows: [string, string][] = [
   ["name", "Chloe"],
   ["also known as", "pxotitas, pxdritz"],

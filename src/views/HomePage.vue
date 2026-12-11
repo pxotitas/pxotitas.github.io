@@ -9,6 +9,7 @@ import SpinningShape from "../components/SpinningShape.vue";
 import ProfileList from "../components/ProfileList.vue";
 import LikesCard from "../components/LikesCard.vue";
 import ToolDock from "../components/ToolDock.vue";
+import { avatarUrl } from "../data/profile";
 </script>
 
 <template>
@@ -37,7 +38,7 @@ import ToolDock from "../components/ToolDock.vue";
 
     <section id="about" class="section">
       <div class="intro">
-        <SpinningShape src="/assets/avatar.jpg" alt="Chloe's avatar" :size="148" />
+        <SpinningShape :src="avatarUrl" alt="Chloe's avatar" :size="148" />
         <div class="intro-copy">
           <h2 class="big">curious by default.</h2>
           <p class="lead">

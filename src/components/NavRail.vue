@@ -3,6 +3,7 @@ import MdIcon from "./MdIcon.vue";
 import MorphShape from "./MorphShape.vue";
 import ThemeToggle from "./ThemeToggle.vue";
 import { navItems, type PageId } from "../data/nav";
+import { avatarUrl } from "../data/profile";
 
 defineProps<{ current: PageId }>();
 </script>
@@ -10,7 +11,7 @@ defineProps<{ current: PageId }>();
 <template>
   <nav class="rail" aria-label="Site pages">
     <a class="avatar" href="/" aria-label="pxotitas, home">
-      <MorphShape src="/assets/avatar.jpg" alt="" :size="52" :ring="3" mode="load" storage-key="pxotitas:rail-shape" />
+      <MorphShape :src="avatarUrl" alt="" :size="52" :ring="3" mode="load" storage-key="pxotitas:rail-shape" />
     </a>
     <ul>
       <li v-for="item in navItems" :key="item.id">

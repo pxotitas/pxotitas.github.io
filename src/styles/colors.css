@@ -1,5 +1,5 @@
 /* generated with @material/material-color-utilities, SchemeVibrant, seed #ffc83d.
-   dark mode uses pastel purple accents (SchemeTonalSpot, seed #b8a2f2) on greige neutrals (hue 95, chroma 4). */
+   dark mode uses pastel purple accents (SchemeTonalSpot, seed #b8a2f2) on blue-gray neutrals (hue 255, chroma 5). */
 :root {
   color-scheme: light;
   --dock-active: #ffdf9c;
@@ -58,22 +58,22 @@
   --md-on-error: #690005;
   --md-error-container: #93000a;
   --md-on-error-container: #ffdad6;
-  --md-surface: #2a2822;
-  --md-on-surface: #eee7de;
-  --md-surface-variant: #56503e;
-  --md-on-surface-variant: #cfc6af;
-  --md-surface-container-lowest: #201d18;
-  --md-surface-container-low: #312e28;
-  --md-surface-container: #37342e;
-  --md-surface-container-high: #403d37;
-  --md-surface-container-highest: #4c4942;
-  --md-surface-dim: #24211c;
-  --md-surface-bright: #4e4b44;
-  --md-inverse-surface: #e8e2d9;
-  --md-inverse-on-surface: #37342e;
+  --md-surface: #26282c;
+  --md-on-surface: #e7e8ed;
+  --md-surface-variant: #4a515b;
+  --md-on-surface-variant: #c0c7d3;
+  --md-surface-container-lowest: #1b1e21;
+  --md-surface-container-low: #2c2e32;
+  --md-surface-container: #333539;
+  --md-surface-container-high: #3c3e42;
+  --md-surface-container-highest: #47494d;
+  --md-surface-dim: #202225;
+  --md-surface-bright: #494b4f;
+  --md-inverse-surface: #e2e2e7;
+  --md-inverse-on-surface: #333539;
   --md-inverse-primary: #65558f;
-  --md-outline: #9d9581;
-  --md-outline-variant: #605947;
+  --md-outline: #8f96a2;
+  --md-outline-variant: #535a65;
   --md-shadow: #000000;
   --md-scrim: #000000;
 }

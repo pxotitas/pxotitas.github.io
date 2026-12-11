@@ -8,7 +8,7 @@ Personal site of Chloe (pxotitas). Material 3 in yellow tones, with Coral Glasse
 - Vite multi-page build (each page is a real HTML file)
 - Plain CSS with Material 3 tokens (`src/styles/colors.css` is generated with `@material/material-color-utilities`, SchemeVibrant, seed `#ffc83d`, light only)
 - Google Sans Flex (Fontsource) and Material Symbols Rounded (inlined SVGs)
-- Light and dark (greige) themes, toggled from the navigation rail
+- Light and dark (blue-gray) themes, toggled from the navigation rail
 - A curtain transition (`src/curtain.ts`) between pages and when switching themes
 - GitHub Pages deployment through GitHub Actions
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 31" width="88" height="31" shape-rendering="crispEdges">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#3c25a8"/></linearGradient></defs>
+<rect width="88" height="31" fill="#000"/><rect x="1" y="1" width="86" height="29" fill="#fff"/><rect x="2" y="2" width="85" height="28" fill="#555"/>
+<rect x="2" y="2" width="84" height="27" fill="url(#g)"/>
+<text x="44" y="14" text-anchor="middle" font-family="Verdana, Tahoma, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-rendering="optimizeSpeed">EDONME</text>
+<text x="44" y="25" text-anchor="middle" font-family="Verdana, Tahoma, sans-serif" font-size="7.5" fill="#ffffff" text-rendering="optimizeSpeed">studios</text>
+</svg>

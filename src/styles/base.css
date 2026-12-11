@@ -103,6 +103,15 @@ button {
   }
 }
 
+::view-transition-group(rail),
+::view-transition-new(rail) {
+  animation: none;
+}
+
+::view-transition-old(rail) {
+  display: none;
+}
+
 ::view-transition-old(root) {
   animation: fade-out var(--dur-short) var(--ease-emphasized-accel) both;
 }

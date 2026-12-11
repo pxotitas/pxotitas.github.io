@@ -12,5 +12,5 @@ export const socialLinks: SocialLink[] = [
   { name: "Modrinth", note: "mods & modpacks", href: "https://modrinth.com/user/pxotitas", icon: "/assets/icons/modrinth.svg" },
   { name: "Ko-fi", note: "a little support", href: "https://ko-fi.com/pxdritz1", icon: "/assets/icons/kofi.svg" },
   { name: "Code's Café", note: "come say hello", href: "https://discord.gg/BDKNDHvjrD", icon: "/assets/icons/discord.svg" },
-  { name: "EdonMe Studios", note: "the studio i'm part of", href: "https://edonme.dev", icon: "/assets/oc-icon.png" },
+  { name: "EdonMe Studios", note: "the studio i'm part of", href: "https://edonme.dev", icon: "/assets/edonme-logo.webp" },
 ];

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import AppShell from "../components/AppShell.vue";
 import MdButton from "../components/MdButton.vue";
-import CoralFrame from "../components/CoralFrame.vue";
-import FeaturedProject from "../components/FeaturedProject.vue";
-import { socialLinks } from "../data/links";
+import MorphShape from "../components/MorphShape.vue";
+import SocialDock from "../components/SocialDock.vue";
+import HighlightGrid from "../components/HighlightGrid.vue";
 </script>
 
 <template>
@@ -19,20 +19,14 @@ import { socialLinks } from "../data/links";
           <MdButton href="/projects/" trailing-icon="arrow_outward">see my projects</MdButton>
           <MdButton variant="tonal" href="/links/">say hello</MdButton>
         </div>
-        <ul class="socials enter" style="--i: 3" aria-label="Elsewhere">
-          <li v-for="link in socialLinks" :key="link.name">
-            <a class="social state-layer" :href="link.href" target="_blank" rel="noreferrer" :title="link.name">
-              <img :src="link.icon" :alt="link.name" width="20" height="20" />
-            </a>
-          </li>
-        </ul>
+        <SocialDock class="enter" style="--i: 3" />
       </div>
-      <CoralFrame class="enter" style="--i: 1" src="/assets/coral/coral-glasses.gif" alt="Coral Glasses with a hand over her face" :size="300" />
+      <MorphShape class="enter" style="--i: 1" src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" :size="300" :ring="8" />
     </section>
 
     <section class="section">
-      <h2>something i made</h2>
-      <FeaturedProject />
+      <h2>things i've made</h2>
+      <HighlightGrid />
     </section>
   </AppShell>
 </template>
@@ -74,28 +68,6 @@ h1 {
   gap: var(--space-2);
 }
 
-.socials {
-  display: flex;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.social {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--shape-full);
-  color: var(--md-on-surface-variant);
-}
-
-.social {
-  background: #fffdf7;
-  box-shadow: inset 0 0 0 1px var(--md-outline-variant);
-}
-
 .section {
   display: grid;
   gap: var(--space-5);
@@ -109,11 +81,10 @@ h2 {
   .hero {
     flex-direction: column-reverse;
     align-items: flex-start;
-    min-height: 0;
   }
 
-  .hero :deep(.coral) {
-    --size: 200px !important;
+  .hero :deep(.morph) {
+    --size: 220px !important;
   }
 }
 </style>

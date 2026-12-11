@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MdIcon from "./MdIcon.vue";
+import MorphShape from "./MorphShape.vue";
 import { navItems, type PageId } from "../data/nav";
 
 defineProps<{ current: PageId }>();
@@ -8,13 +9,13 @@ defineProps<{ current: PageId }>();
 <template>
   <nav class="rail" aria-label="Site pages">
     <a class="avatar" href="/" aria-label="pxotitas, home">
-      <img src="/assets/avatar.jpg" alt="" width="40" height="40" />
+      <MorphShape src="/assets/avatar.jpg" alt="" :size="52" :ring="3" mode="load" storage-key="pxotitas:rail-shape" />
     </a>
     <ul>
       <li v-for="item in navItems" :key="item.id">
         <a class="item" :href="item.href" :aria-current="item.id === current ? 'page' : undefined">
           <span class="indicator state-layer">
-            <MdIcon :name="item.id === current ? item.activeIcon : item.icon" />
+            <MdIcon class="glyph" :name="item.id === current ? item.activeIcon : item.icon" />
           </span>
           <span class="label">{{ item.label }}</span>
         </a>
@@ -37,14 +38,17 @@ defineProps<{ current: PageId }>();
   view-transition-name: rail;
 }
 
-.avatar img {
+.avatar {
   display: block;
-  border-radius: var(--shape-m);
-  transition: border-radius var(--dur-medium) var(--ease-spring);
+  transition: scale var(--dur-medium) var(--ease-spring);
 }
 
-.avatar:hover img {
-  border-radius: var(--shape-full);
+.avatar:hover {
+  scale: 1.06;
+}
+
+.avatar :deep(.ring) {
+  background: var(--md-primary-container);
 }
 
 ul {
@@ -70,10 +74,20 @@ ul {
   place-items: center;
   width: 56px;
   height: 32px;
-  border-radius: var(--shape-full);
-  transition:
-    background-color var(--dur-medium) var(--ease-standard),
-    width var(--dur-medium) var(--ease-spring);
+  border-radius: 16px;
+  transition: background-color var(--dur-medium) var(--ease-standard);
+}
+
+.glyph {
+  transition: translate var(--dur-medium) var(--ease-spring), scale var(--dur-medium) var(--ease-spring);
+}
+
+.item:hover .glyph {
+  translate: 0 -2px;
+}
+
+.item:active .glyph {
+  scale: 0.85;
 }
 
 .label {
@@ -87,16 +101,29 @@ ul {
 .item[aria-current="page"] .indicator {
   color: var(--md-on-secondary-container);
   background: var(--md-secondary-container);
-  animation: grow var(--dur-long) var(--ease-spring);
+  animation: indicator-in var(--dur-long) var(--ease-spring) both;
+}
+
+.item[aria-current="page"] .glyph {
+  animation: glyph-pop var(--dur-long) var(--ease-spring) both;
 }
 
 .item[aria-current="page"] .label {
   font-weight: 700;
 }
 
-@keyframes grow {
+@keyframes indicator-in {
   from {
-    width: 24px;
+    clip-path: inset(0 16px round 16px);
+  }
+  to {
+    clip-path: inset(0 0 round 16px);
+  }
+}
+
+@keyframes glyph-pop {
+  from {
+    scale: 0.6;
   }
 }
 

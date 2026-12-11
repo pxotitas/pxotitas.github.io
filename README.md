@@ -16,10 +16,10 @@ personal site of chloe (pxotitas). material 3 in yellow tones
 
 | url | entry | view |
 | --- | --- | --- |
-| `/` | `index.html` | `src/views/HomePage.vue` |
-| `/blog/` | `blog/index.html` | `src/views/BlogPage.vue` |
-| `/projects/` | `projects/index.html` | `src/views/ProjectsPage.vue` |
-| `/links/` | `links/index.html` | `src/views/LinksPage.vue` |
+| `/` | `index.html` | `src/views/homepage.vue` |
+| `/blog/` | `blog/index.html` | `src/views/blogpage.vue` |
+| `/projects/` | `projects/index.html` | `src/views/projectspage.vue` |
+| `/links/` | `links/index.html` | `src/views/linkspage.vue` |
 
 to add a page: create `<name>/index.html`, `src/entries/<name>.ts`, a view in `src/views/`, then add it to `vite/pages.ts` and `src/data/nav.ts`.
 
@@ -29,7 +29,7 @@ posts are markdown files in `src/posts/`, with `title`, `date` and `summary` in 
 
 ## discord presence
 
-The contact page shows live Discord presence through [Lanyard](https://github.com/Phineas/lanyard). Set the user ID in `src/data/discord.ts` and join the Lanyard Discord server; the card stays hidden while the ID is empty.
+the contact page shows live discord presence through [lanyard](https://github.com/phineas/lanyard). set the user id in `src/data/discord.ts` and join the lanyard discord server; the card stays hidden while the id is empty.
 
 ## development
 
@@ -51,4 +51,4 @@ npm run build
 
 ## license
 
-The source code is available under the [pxdritz attribution license](LICENSE). Reuse requires credit to **pxdritz1** and a link to [this repository](https://github.com/pxotitas/pxotitas.github.io). Artwork, media, third-party dependencies, and external services may have separate terms.
+the source code is available under the [pxdritz attribution license](license). reuse requires credit to **pxdritz1** and a link to [this repository](https://github.com/pxotitas/pxotitas.github.io). artwork, media, third-party dependencies, and external services may have separate terms.

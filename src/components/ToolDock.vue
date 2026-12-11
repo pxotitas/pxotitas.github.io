@@ -88,7 +88,7 @@ const caption = computed(() => (active.value >= 0 ? `${tools[active.value].name}
 
 .item.active .icon,
 .item:focus-visible .icon {
-  background: #ffdf9c;
+  background: var(--dock-active);
 }
 
 .item.active img,

@@ -1,0 +1,53 @@
+:root {
+  --font-brand: "Google Sans Flex Variable", "Google Sans", Roboto, system-ui, sans-serif;
+  --font-plain: "Google Sans Flex Variable", Roboto, system-ui, sans-serif;
+
+  --type-display-l: 400 clamp(44px, 7vw, 57px) / 1.12 var(--font-brand);
+  --type-display-s: 400 36px / 1.22 var(--font-brand);
+  --type-headline-m: 400 28px / 1.29 var(--font-brand);
+  --type-headline-s: 400 24px / 1.33 var(--font-brand);
+  --type-title-l: 400 22px / 1.27 var(--font-brand);
+  --type-title-m: 500 16px / 1.5 var(--font-plain);
+  --type-title-s: 500 14px / 1.43 var(--font-plain);
+  --type-body-l: 400 16px / 1.5 var(--font-plain);
+  --type-body-m: 400 14px / 1.43 var(--font-plain);
+  --type-body-s: 400 12px / 1.33 var(--font-plain);
+  --type-label-l: 500 14px / 1.43 var(--font-plain);
+  --type-label-m: 500 12px / 1.33 var(--font-plain);
+
+  --shape-xs: 4px;
+  --shape-s: 8px;
+  --shape-m: 12px;
+  --shape-l: 16px;
+  --shape-xl: 28px;
+  --shape-xxl: 48px;
+  --shape-full: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --ease-snappy: linear(0, 0.06 3%, 0.22 6.5%, 0.56 12%, 0.86 18%, 1.02 24%, 1.06 29%, 1.05 34%, 1.01 42%, 0.995 52%, 1);
+  --dur-short: 150ms;
+  --dur-medium: 300ms;
+  --dur-long: 500ms;
+
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.12), 0 1px 3px 1px rgb(0 0 0 / 0.06);
+  --elevation-2: 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 6px 2px rgb(0 0 0 / 0.08);
+  --elevation-3: 0 4px 8px 3px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.12);
+
+  --state-hover: 0.08;
+  --state-focus: 0.1;
+  --state-press: 0.1;
+
+  --content-width: 1040px;
+}

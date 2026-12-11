@@ -1,0 +1,41 @@
+.curtain,
+html.curtain-pending body::after {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  height: calc(100vh + 420px);
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(180deg, var(--curtain-1) 0%, var(--curtain-2) 38%, var(--curtain-3) 72%, var(--curtain-4) 100%);
+  box-shadow: 0 18px 40px var(--curtain-shadow);
+}
+
+:root,
+.curtain[data-tone="light"] {
+  --curtain-1: #fff1c2;
+  --curtain-2: #ffe08a;
+  --curtain-3: #ffcf4a;
+  --curtain-4: #f2b705;
+  --curtain-shadow: rgb(120 90 0 / 0.18);
+}
+
+:root[data-theme="dark"],
+.curtain[data-tone="dark"] {
+  --curtain-1: #f1e8ff;
+  --curtain-2: #dccbff;
+  --curtain-3: #c2abf7;
+  --curtain-4: #9c82e0;
+  --curtain-shadow: rgb(40 20 90 / 0.3);
+}
+
+.curtain {
+  transform: translateY(calc(-100% - 80px));
+  will-change: transform, border-radius;
+}
+
+html.curtain-pending body::after {
+  content: "";
+}

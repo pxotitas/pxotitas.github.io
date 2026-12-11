@@ -4,6 +4,7 @@ import MdButton from "../components/MdButton.vue";
 import MorphShape from "../components/MorphShape.vue";
 import SocialDock from "../components/SocialDock.vue";
 import HighlightGrid from "../components/HighlightGrid.vue";
+import MercurizerFeature from "../components/MercurizerFeature.vue";
 import SpinningShape from "../components/SpinningShape.vue";
 import ProfileList from "../components/ProfileList.vue";
 import LikesCard from "../components/LikesCard.vue";
@@ -30,6 +31,7 @@ import ToolDock from "../components/ToolDock.vue";
 
     <section class="section">
       <h2>things i've made</h2>
+      <MercurizerFeature />
       <HighlightGrid />
     </section>
 

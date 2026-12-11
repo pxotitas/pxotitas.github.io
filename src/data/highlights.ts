@@ -5,8 +5,32 @@ export interface Highlight {
   href: string;
   image: string;
   imageAlt: string;
-  layout: "cover" | "logo";
 }
+
+export const mercurizer = {
+  name: "Mercurizer",
+  blurb:
+    "a Sodium addon for Fabric that makes Minecraft run smoother on low-end PCs, laptops, integrated graphics and phones. it works alongside Sodium, not instead of it.",
+  credit: "made with Zellior at EdonMe",
+  stack: "Java · Fabric · Sodium addon",
+  logo: "/assets/projects/mercurizer.webp",
+  modrinth: "https://modrinth.com/mod/mercurizer",
+  source: "https://github.com/ModderZellior/Mecurizer",
+  stats: [
+    { value: "25–30%", label: "more FPS while flying" },
+    { value: "60–80%", label: "better 1% lows" },
+    { value: "~4", label: "spikes per run, down from 11–19" },
+  ],
+  statsNote: "measured on a Samsung S20+ (Mali-G77) against Sodium alone",
+  features: [
+    "benchmark on first start",
+    "distance meshing",
+    "adaptive chunk uploads",
+    "safe staging path for old GPUs",
+    "stutter analysis in F3",
+    "integrated GPU warning",
+  ],
+};
 
 export const highlights: Highlight[] = [
   {
@@ -16,7 +40,6 @@ export const highlights: Highlight[] = [
     href: "https://github.com/pxotitas/octopus",
     image: "/assets/projects/octopus.webp",
     imageAlt: "Octopus desktop with a yellow wallpaper, weather and contributions widgets",
-    layout: "cover",
   },
   {
     name: "BrainShake",
@@ -25,15 +48,5 @@ export const highlights: Highlight[] = [
     href: "https://pxotitas.github.io/BrainShake/",
     image: "/assets/brainshake-preview.png",
     imageAlt: "BrainShake interface showing a freeform canvas and notes",
-    layout: "cover",
-  },
-  {
-    name: "Mercurizer",
-    blurb: "a render mod for low-end PCs. it adapts chunk loading on the fly, trading load speed for a steadier frame rate.",
-    stack: "Java · Minecraft",
-    href: "https://modrinth.com/mod/mercurizer",
-    image: "/assets/projects/mercurizer.webp",
-    imageAlt: "Mercurizer logo",
-    layout: "logo",
   },
 ];

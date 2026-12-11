@@ -5,7 +5,7 @@ import { highlights } from "../data/highlights";
 
 <template>
   <ul class="grid">
-    <li v-for="(item, index) in highlights" :key="item.name" class="enter" :class="item.layout" :style="{ '--i': index }">
+    <li v-for="(item, index) in highlights" :key="item.name" class="enter" :style="{ '--i': index }">
       <a class="card state-layer" :href="item.href" target="_blank" rel="noreferrer">
         <span class="media">
           <img :src="item.image" :alt="item.imageAlt" loading="lazy" />
@@ -28,10 +28,6 @@ import { highlights } from "../data/highlights";
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.logo {
-  grid-column: 1 / -1;
 }
 
 .card {
@@ -71,35 +67,10 @@ import { highlights } from "../data/highlights";
   scale: 1.04;
 }
 
-.logo .card {
-  grid-template-columns: auto 1fr;
-  align-items: center;
-}
-
-.logo .media {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  aspect-ratio: 1;
-  border-radius: 28px;
-}
-
-.logo .media img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  border-radius: var(--shape-l);
-}
-
 .text {
   display: grid;
   gap: var(--space-1);
   padding: 0 var(--space-2) var(--space-2);
-}
-
-.logo .text {
-  padding: var(--space-2);
 }
 
 .title {

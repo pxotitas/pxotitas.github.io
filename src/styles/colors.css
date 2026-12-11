@@ -1,7 +1,8 @@
 /* generated with @material/material-color-utilities, SchemeVibrant, seed #ffc83d.
-   dark mode keeps the vibrant accents and swaps the neutrals for greige tones (hue 95, chroma 4). */
+   dark mode uses pastel purple accents (SchemeTonalSpot, seed #b8a2f2) on greige neutrals (hue 95, chroma 4). */
 :root {
   color-scheme: light;
+  --dock-active: #ffdf9c;
   --md-primary: #785a00;
   --md-on-primary: #ffffff;
   --md-primary-container: #ffdf9c;
@@ -40,18 +41,19 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --md-primary: #f9bd00;
-  --md-on-primary: #3f2e00;
-  --md-primary-container: #5b4300;
-  --md-on-primary-container: #ffdf9c;
-  --md-secondary: #d7c68d;
-  --md-on-secondary: #3a3005;
-  --md-secondary-container: #51461a;
-  --md-on-secondary-container: #f4e2a7;
-  --md-tertiary: #d0c97d;
-  --md-on-tertiary: #353100;
-  --md-tertiary-container: #4d4808;
-  --md-on-tertiary-container: #ede596;
+  --dock-active: #e9ddff;
+  --md-primary: #cfbdfe;
+  --md-on-primary: #36275d;
+  --md-primary-container: #4d3d75;
+  --md-on-primary-container: #e9ddff;
+  --md-secondary: #ccc2db;
+  --md-on-secondary: #332d41;
+  --md-secondary-container: #4a4458;
+  --md-on-secondary-container: #e8def8;
+  --md-tertiary: #efb8c8;
+  --md-on-tertiary: #4a2532;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd9e3;
   --md-error: #ffb4ab;
   --md-on-error: #690005;
   --md-error-container: #93000a;
@@ -69,7 +71,7 @@
   --md-surface-bright: #4e4b44;
   --md-inverse-surface: #e8e2d9;
   --md-inverse-on-surface: #37342e;
-  --md-inverse-primary: #785a00;
+  --md-inverse-primary: #65558f;
   --md-outline: #9d9581;
   --md-outline-variant: #605947;
   --md-shadow: #000000;

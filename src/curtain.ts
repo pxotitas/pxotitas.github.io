@@ -24,20 +24,22 @@ async function play(keyframes: Keyframe[], duration: number, easing: string) {
   animation.cancel();
 }
 
-export async function cover(full = false) {
+export async function cover(tone?: "light" | "dark") {
   const element = ensure();
-  element.classList.toggle("full", full);
+  if (tone) element.dataset.tone = tone;
+  else delete element.dataset.tone;
   if (reduced()) {
     element.style.transform = "translateY(0)";
     return;
   }
   await play(
     [
-      { transform: "translateY(-100%)", borderRadius: bend(0) },
-      { transform: "translateY(-45%)", borderRadius: bend(140), offset: 0.55 },
+      { transform: "translateY(calc(-100% - 80px))", borderRadius: bend(0) },
+      { transform: "translateY(-55%)", borderRadius: bend(420), offset: 0.5 },
+      { transform: "translateY(-12%)", borderRadius: bend(220), offset: 0.82 },
       { transform: "translateY(0)", borderRadius: bend(0) },
     ],
-    460,
+    520,
     "cubic-bezier(0.4, 0, 0.6, 1)",
   );
 }
@@ -45,26 +47,27 @@ export async function cover(full = false) {
 export async function reveal() {
   const element = ensure();
   if (reduced()) {
-    element.style.transform = "translateY(-100%)";
+    element.style.transform = "translateY(calc(-100% - 80px))";
     return;
   }
   await play(
     [
       { transform: "translateY(0)", borderRadius: bend(0) },
-      { transform: "translateY(-50%)", borderRadius: bend(160), offset: 0.45 },
-      { transform: "translateY(-100%)", borderRadius: bend(40) },
+      { transform: "translateY(-30%)", borderRadius: bend(380), offset: 0.3 },
+      { transform: "translateY(-70%)", borderRadius: bend(460), offset: 0.65 },
+      { transform: "translateY(calc(-100% - 80px))", borderRadius: bend(200) },
     ],
-    620,
+    680,
     "cubic-bezier(0.3, 0, 0.1, 1)",
   );
 }
 
-export async function swapBehindCurtain(change: () => void) {
-  await cover(true);
+export async function swapBehindCurtain(change: () => void, tone?: "light" | "dark") {
+  await cover(tone);
   change();
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   await reveal();
-  ensure().classList.remove("full");
+  delete ensure().dataset.tone;
 }
 
 function shouldIntercept(event: MouseEvent, link: HTMLAnchorElement) {
@@ -86,7 +89,7 @@ export function initCurtain() {
     root.classList.replace("curtain-pending", "curtain-in");
     requestAnimationFrame(() => void reveal());
   } else {
-    element.style.transform = "translateY(-100%)";
+    element.style.transform = "translateY(calc(-100% - 80px))";
   }
 
   document.addEventListener("click", async (event) => {
@@ -109,6 +112,6 @@ export function initCurtain() {
   });
 
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) element.style.transform = "translateY(-100%)";
+    if (event.persisted) element.style.transform = "translateY(calc(-100% - 80px))";
   });
 }

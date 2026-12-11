@@ -9,7 +9,8 @@ const busy = ref(false);
 async function toggle() {
   if (busy.value) return;
   busy.value = true;
-  await swapBehindCurtain(() => applyTheme(theme.value === "dark" ? "light" : "dark"));
+  const next = theme.value === "dark" ? "light" : "dark";
+  await swapBehindCurtain(() => applyTheme(next), next);
   busy.value = false;
 }
 </script>

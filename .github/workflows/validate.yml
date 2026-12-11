@@ -25,7 +25,7 @@ jobs:
         run: npm run build
       - name: verify pages
         run: |
-          for page in "" about/ projects/ aquarium/ links/; do
+          for page in "" about/ projects/ links/; do
             test -s "dist/${page}index.html"
             grep -q 'name="description"' "dist/${page}index.html"
           done

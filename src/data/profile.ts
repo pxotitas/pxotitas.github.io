@@ -1,8 +1,8 @@
 export const profileRows: [string, string][] = [
   ["name", "Chloe"],
-  ["aka", "pxotitas / pxdritz"],
+  ["also known as", "pxotitas, pxdritz"],
   ["pronouns", "she/her"],
-  ["makes", "Minecraft mods, Linux tools & web things"],
+  ["makes", "Minecraft mods, Linux tools and web things"],
   ["writes", "Java, Kotlin, Go, Rust, TypeScript"],
   ["works at", "EdonMe Studios"],
 ];
@@ -18,10 +18,4 @@ export const interests: Interest[] = [
   { label: "JoJo's", caption: "a little JoJo is always welcome." },
   { label: "helping beginners", caption: "helping beginners find their way is part of what i love about code." },
   { label: "quiet moments", caption: "a moment to be still. i also like meditating." },
-];
-
-export const statusLines: [string, string][] = [
-  ["status", "building things"],
-  ["drinking", "tea, probably"],
-  ["site", "always under construction"],
 ];

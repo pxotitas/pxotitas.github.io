@@ -10,7 +10,8 @@ export function sharedHead(): Plugin {
       return [
         meta({ charset: "UTF-8" }),
         meta({ name: "viewport", content: "width=device-width, initial-scale=1.0" }),
-        meta({ name: "theme-color", content: "#ffd84d" }),
+        meta({ name: "theme-color", content: "#fff8f2", media: "(prefers-color-scheme: light)" }),
+        meta({ name: "theme-color", content: "#191306", media: "(prefers-color-scheme: dark)" }),
         meta({ name: "author", content: "Chloe (pxotitas)" }),
         meta({ name: "pronouns", content: "she/her" }),
         meta({ name: "robots", content: "index, follow" }),

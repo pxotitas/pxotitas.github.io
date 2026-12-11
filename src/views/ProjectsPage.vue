@@ -1,103 +1,106 @@
 <script setup lang="ts">
-import SiteLayout from "../components/SiteLayout.vue";
-import RetroWindow from "../components/RetroWindow.vue";
+import AppShell from "../components/AppShell.vue";
+import MdIcon from "../components/MdIcon.vue";
+import FeaturedProject from "../components/FeaturedProject.vue";
 import LiveProjects from "../components/LiveProjects.vue";
-import { featuredProject, handmadeProjects } from "../data/projects";
+import { handmadeProjects } from "../data/projects";
 </script>
 
 <template>
-  <SiteLayout current="projects">
-    <h2 class="page-title">
-      <img class="pixel" src="/assets/deco/sparkle.svg" alt="" width="20" />
-      ideas, made useful
-      <img class="pixel" src="/assets/deco/sparkle.svg" alt="" width="20" />
-    </h2>
+  <AppShell current="projects">
+    <header class="head">
+      <h1 class="enter">ideas, made useful.</h1>
+      <p class="lead enter" style="--i: 1">mods, Linux tools and experiments. some finished, most still growing.</p>
+    </header>
 
-    <RetroWindow :title="`${featuredProject.name}.exe`" icon="/assets/deco/star.svg">
-      <a class="shot" :href="featuredProject.demo" target="_blank" rel="noreferrer">
-        <img :src="featuredProject.image" alt="BrainShake interface showing a freeform canvas and notes" width="1378" height="757" loading="lazy" />
-      </a>
-      <h3>{{ featuredProject.name }} <span class="hot">★ featured ★</span></h3>
-      <p>{{ featuredProject.blurb }}</p>
-      <p class="stack">{{ featuredProject.stack }}</p>
-      <p class="actions">
-        <a class="retro-button" :href="featuredProject.demo" target="_blank" rel="noreferrer">try it »</a>
-        <a class="retro-button" :href="featuredProject.source" target="_blank" rel="noreferrer">view source</a>
-      </p>
-    </RetroWindow>
+    <FeaturedProject class="enter" style="--i: 2" />
 
-    <RetroWindow title="more in the workshop" icon="/assets/deco/shell.svg" tone="olive">
-      <ul class="handmade">
-        <li v-for="project in handmadeProjects" :key="project.name">
-          <img class="pixel" src="/assets/deco/star.svg" alt="" width="16" />
-          <div>
-            <a :href="project.href" target="_blank" rel="noreferrer"><strong>{{ project.name }}</strong></a>
-            — {{ project.blurb }}
-            <span class="stack">[{{ project.stack }}]</span>
-          </div>
+    <section class="section">
+      <h2>more in the workshop</h2>
+      <ul class="workshop">
+        <li v-for="(project, index) in handmadeProjects" :key="project.name" class="enter" :style="{ '--i': index + 3 }">
+          <a class="card state-layer" :href="project.href" target="_blank" rel="noreferrer">
+            <span class="title">{{ project.name }}</span>
+            <span class="blurb">{{ project.blurb }}</span>
+            <span class="foot">
+              <span class="stack">{{ project.stack }}</span>
+              <MdIcon name="arrow_outward" :size="20" />
+            </span>
+          </a>
         </li>
       </ul>
-    </RetroWindow>
+    </section>
 
-    <RetroWindow title="live from the internet" icon="/assets/fish/neontetra.svg" tone="water">
+    <section class="section">
+      <h2>live from Modrinth and GitHub</h2>
       <LiveProjects />
-    </RetroWindow>
-  </SiteLayout>
+    </section>
+  </AppShell>
 </template>
 
 <style scoped>
-.page-title {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 28px;
-  color: var(--ink);
-  text-shadow: 2px 2px 0 var(--sun);
-}
-
-.shot {
-  display: block;
-  margin-bottom: 12px;
-  border: 2px solid var(--ink);
-}
-
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hot {
-  font: bold 11px var(--font-body);
-  color: var(--hot);
-}
-
-.stack {
-  font: 11px var(--font-mono);
-  color: var(--ink-soft);
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-}
-
-.handmade {
+.head {
   display: grid;
-  gap: 10px;
+  gap: var(--space-3);
+}
+
+h1 {
+  font: var(--type-display-l);
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font: var(--type-title-l);
+  color: var(--md-on-surface-variant);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+h2 {
+  font: var(--type-headline-m);
+}
+
+.workshop {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.handmade li {
-  display: flex;
-  gap: 8px;
-  align-items: start;
+.card {
+  display: grid;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--shape-xl);
+  color: var(--md-on-tertiary-container);
+  text-decoration: none;
+  background: var(--md-tertiary-container);
+  transition: border-radius var(--dur-medium) var(--ease-spring);
 }
 
-.handmade img {
-  margin-top: 2px;
+.card:hover {
+  border-radius: var(--shape-xxl);
+}
+
+.title {
+  font: var(--type-title-l);
+}
+
+.blurb {
+  font: var(--type-body-l);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  font: var(--type-label-l);
 }
 </style>

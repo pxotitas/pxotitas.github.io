@@ -1,17 +1,18 @@
-export type PageId = "home" | "about" | "projects" | "aquarium" | "links";
+import type { IconName } from "./icons";
+
+export type PageId = "home" | "about" | "projects" | "links";
 
 export interface NavItem {
   id: PageId;
   href: string;
   label: string;
-  icon: string;
-  blurb: string;
+  icon: IconName;
+  activeIcon: IconName;
 }
 
 export const navItems: NavItem[] = [
-  { id: "home", href: "/", label: "home", icon: "/assets/deco/star.svg", blurb: "back to the start" },
-  { id: "about", href: "/about/", label: "about me", icon: "/assets/deco/heart.svg", blurb: "who's behind the screen" },
-  { id: "projects", href: "/projects/", label: "projects", icon: "/assets/deco/sparkle.svg", blurb: "mods, tools & experiments" },
-  { id: "aquarium", href: "/aquarium/", label: "aquarium", icon: "/assets/fish/goldfish.svg", blurb: "say hi to the fish" },
-  { id: "links", href: "/links/", label: "links & contact", icon: "/assets/deco/shell.svg", blurb: "say hello / link to me" },
+  { id: "home", href: "/", label: "home", icon: "home", activeIcon: "home-fill" },
+  { id: "about", href: "/about/", label: "about", icon: "face", activeIcon: "face-fill" },
+  { id: "projects", href: "/projects/", label: "projects", icon: "code_blocks", activeIcon: "code_blocks-fill" },
+  { id: "links", href: "/links/", label: "contact", icon: "forum", activeIcon: "forum-fill" },
 ];

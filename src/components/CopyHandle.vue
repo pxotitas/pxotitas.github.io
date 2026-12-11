@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MdButton from "./MdButton.vue";
 import { useCopy } from "../composables/useCopy";
 import { discordHandle } from "../data/links";
 
@@ -6,30 +7,52 @@ const { copied, copy } = useCopy();
 </script>
 
 <template>
-  <div class="copy">
-    <button type="button" class="retro-button" @click="copy(discordHandle)">
-      <img src="/assets/icons/discord.svg" alt="" width="20" height="20" />
-      <span>discord: <strong>{{ discordHandle }}</strong></span>
-    </button>
-    <span class="status" aria-live="polite">{{ copied ? "copied! ✓" : "← click to copy" }}</span>
-  </div>
+  <MdButton variant="tonal" :icon="copied ? 'check' : 'content_copy'" @click="copy(discordHandle)">
+    discord: {{ discordHandle }}
+  </MdButton>
+  <Teleport to="body">
+    <Transition name="snackbar">
+      <div v-if="copied" class="snackbar" role="status">copied {{ discordHandle }} to your clipboard</div>
+    </Transition>
+  </Teleport>
 </template>
 
 <style scoped>
-.copy {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  z-index: 30;
+  translate: -50% 0;
+  padding: 14px var(--space-4);
+  border-radius: var(--shape-xs);
+  font: var(--type-body-m);
+  color: var(--md-inverse-on-surface);
+  background: var(--md-inverse-surface);
+  box-shadow: var(--elevation-3);
 }
 
-.retro-button {
-  padding: 6px 14px;
-  font-size: 14px;
+.snackbar-enter-active {
+  transition:
+    opacity var(--dur-medium) var(--ease-emphasized-decel),
+    transform var(--dur-medium) var(--ease-emphasized-decel);
 }
 
-.status {
-  font: bold 12px var(--font-mono);
-  color: var(--ink-soft);
+.snackbar-leave-active {
+  transition:
+    opacity var(--dur-short) var(--ease-emphasized-accel),
+    transform var(--dur-short) var(--ease-emphasized-accel);
+}
+
+.snackbar-enter-from,
+.snackbar-leave-to {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@media (max-width: 720px) {
+  .snackbar {
+    bottom: 96px;
+  }
 }
 </style>

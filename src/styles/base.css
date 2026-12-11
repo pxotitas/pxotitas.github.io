@@ -1,73 +1,56 @@
+@view-transition {
+  navigation: auto;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html {
-  cursor: var(--cursor);
-}
-
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--ink);
-  font: 13px/1.55 var(--font-body);
-  background-color: var(--lemon);
-  background-image:
-    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2px),
-    repeating-conic-gradient(var(--sun) 0 25%, var(--lemon) 0 50%);
-  background-size: 24px 24px, 48px 48px;
-}
-
-a {
-  color: var(--link);
-  cursor: var(--cursor);
-}
-
-a:visited {
-  color: var(--link-visited);
-}
-
-a:hover {
-  color: var(--hot);
-  background: var(--butter);
-}
-
-button {
-  cursor: var(--cursor);
-  font: inherit;
+  font: var(--type-body-l);
+  color: var(--md-on-surface);
+  background:
+    radial-gradient(60vw 50vh at 100% 0%, color-mix(in srgb, var(--md-primary-container) 70%, transparent), transparent 70%),
+    radial-gradient(50vw 40vh at 0% 100%, color-mix(in srgb, var(--md-tertiary-container) 45%, transparent), transparent 70%),
+    var(--md-surface);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
-h3 {
-  font-family: var(--font-title);
-  font-style: italic;
-  line-height: 1.15;
-  margin: 0 0 0.5em;
-}
-
-h2 {
-  font-size: 22px;
-  color: var(--olive-dark);
-  text-shadow: 1px 1px 0 #fff;
-}
-
-h3 {
-  font-size: 16px;
-}
-
+h3,
 p {
-  margin: 0 0 0.8em;
+  margin: 0;
+}
+
+a {
+  color: var(--md-primary);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 img {
   max-width: 100%;
 }
 
-.pixel {
-  image-rendering: pixelated;
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -79,80 +62,76 @@ img {
   white-space: nowrap;
 }
 
-.blink {
-  animation: blink 1s steps(1) infinite;
+.state-layer {
+  position: relative;
+  isolation: isolate;
 }
 
-.retro-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border: 0;
-  background: var(--butter);
-  color: var(--ink);
-  box-shadow: var(--bevel-out), 0 0 0 1px var(--ink);
-  text-decoration: none;
+.state-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-standard);
 }
 
-.retro-button:active {
-  box-shadow: var(--bevel-in), 0 0 0 1px var(--ink);
+.state-layer:hover::after {
+  opacity: var(--state-hover);
 }
 
-.retro-button:visited {
-  color: var(--ink);
+.state-layer:focus-visible::after {
+  opacity: var(--state-focus);
 }
 
-.hr-fish {
-  height: 18px;
-  border: 0;
-  margin: 14px 0;
-  background: url("/assets/fish/goldfish.svg") repeat-x center / auto 14px;
-  image-rendering: pixelated;
+.state-layer:active::after {
+  opacity: var(--state-press);
 }
 
-:focus-visible {
-  outline: 2px dashed var(--hot);
-  outline-offset: 2px;
+.enter {
+  animation: enter var(--dur-long) var(--ease-emphasized-decel) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-@keyframes swim-across {
-  0%,
-  100% {
-    left: -12%;
-    transform: scaleX(1);
-  }
-  48% {
-    left: 104%;
-    transform: scaleX(1);
-  }
-  50% {
-    left: 104%;
-    transform: scaleX(-1);
-  }
-  98% {
-    left: -12%;
-    transform: scaleX(-1);
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
 }
 
-@keyframes bob {
-  50% {
-    translate: 0 6px;
+::view-transition-old(root) {
+  animation: fade-out var(--dur-short) var(--ease-emphasized-accel) both;
+}
+
+::view-transition-new(root) {
+  animation: fade-in var(--dur-medium) var(--ease-emphasized-decel) both;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
   }
 }
 
-@keyframes blink {
-  50% {
-    visibility: hidden;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

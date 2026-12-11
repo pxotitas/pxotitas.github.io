@@ -1,0 +1,77 @@
+/* generated with @material/material-color-utilities, SchemeVibrant, seed #ffc83d */
+:root {
+  color-scheme: light dark;
+  --md-primary: #785a00;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdf9c;
+  --md-on-primary-container: #5b4300;
+  --md-secondary: #6a5e2f;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #f4e2a7;
+  --md-on-secondary-container: #51461a;
+  --md-tertiary: #656020;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ede596;
+  --md-on-tertiary-container: #4d4808;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #93000a;
+  --md-surface: #fff8f2;
+  --md-on-surface: #211b0d;
+  --md-surface-variant: #f1e1c5;
+  --md-on-surface-variant: #504631;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #fff2de;
+  --md-surface-container: #faecd5;
+  --md-surface-container-high: #f4e6d0;
+  --md-surface-container-highest: #efe1ca;
+  --md-surface-dim: #e6d8c2;
+  --md-surface-bright: #fff8f2;
+  --md-inverse-surface: #372f20;
+  --md-inverse-on-surface: #fdefd8;
+  --md-inverse-primary: #f9bd00;
+  --md-outline: #82765f;
+  --md-outline-variant: #d4c5aa;
+  --md-shadow: #000000;
+  --md-scrim: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary: #f9bd00;
+    --md-on-primary: #3f2e00;
+    --md-primary-container: #5b4300;
+    --md-on-primary-container: #ffdf9c;
+    --md-secondary: #d7c68d;
+    --md-on-secondary: #3a3005;
+    --md-secondary-container: #51461a;
+    --md-on-secondary-container: #f4e2a7;
+    --md-tertiary: #d0c97d;
+    --md-on-tertiary: #353100;
+    --md-tertiary-container: #4d4808;
+    --md-on-tertiary-container: #ede596;
+    --md-error: #ffb4ab;
+    --md-on-error: #690005;
+    --md-error-container: #93000a;
+    --md-on-error-container: #ffdad6;
+    --md-surface: #191306;
+    --md-on-surface: #efe1ca;
+    --md-surface-variant: #504631;
+    --md-on-surface-variant: #d4c5aa;
+    --md-surface-container-lowest: #130d03;
+    --md-surface-container-low: #211b0d;
+    --md-surface-container: #251f11;
+    --md-surface-container-high: #30291a;
+    --md-surface-container-highest: #3c3424;
+    --md-surface-dim: #191306;
+    --md-surface-bright: #403828;
+    --md-inverse-surface: #efe1ca;
+    --md-inverse-on-surface: #372f20;
+    --md-inverse-primary: #785a00;
+    --md-outline: #9c8f77;
+    --md-outline-variant: #504631;
+    --md-shadow: #000000;
+    --md-scrim: #000000;
+  }
+}

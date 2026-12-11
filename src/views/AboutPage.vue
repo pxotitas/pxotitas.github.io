@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import SiteLayout from "../components/SiteLayout.vue";
-import RetroWindow from "../components/RetroWindow.vue";
+import AppShell from "../components/AppShell.vue";
+import CoralFrame from "../components/CoralFrame.vue";
+import MdIcon from "../components/MdIcon.vue";
 import ToolGrid from "../components/ToolGrid.vue";
 import { interests, profileRows } from "../data/profile";
 
@@ -9,157 +10,209 @@ const picked = ref(0);
 </script>
 
 <template>
-  <SiteLayout current="about">
-    <RetroWindow title="about_me.txt" icon="/assets/deco/heart.svg">
-      <div class="intro">
-        <img class="avatar" src="/assets/avatar.jpg" alt="Chloe's avatar" width="120" height="120" />
-        <div>
-          <h2>curious by default.</h2>
-          <p>
-            i'm Chloe. i build mods and useful little tools with Java, Kotlin, Go and Rust, and i'm part of
-            <a href="https://edonme.dev" target="_blank" rel="noreferrer">EdonMe Studios</a>.
-          </p>
-          <p>i like simple solutions, elegant code, and visual details that feel a little alive.</p>
-        </div>
+  <AppShell current="about">
+    <section class="intro">
+      <img class="avatar enter" src="/assets/avatar.jpg" alt="Chloe's avatar" width="128" height="128" />
+      <div class="copy">
+        <h1 class="enter" style="--i: 1">curious by default.</h1>
+        <p class="lead enter" style="--i: 2">
+          i'm Chloe. i build mods and useful little tools with Java, Kotlin, Go and Rust, and i'm part of
+          <a href="https://edonme.dev" target="_blank" rel="noreferrer">EdonMe Studios</a>.
+        </p>
       </div>
-      <hr class="hr-fish" />
-      <table class="profile">
-        <caption>~ my profile ~</caption>
-        <tbody>
-          <tr v-for="[key, value] in profileRows" :key="key">
-            <th scope="row">{{ key }}</th>
-            <td>{{ value }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </RetroWindow>
+    </section>
 
-    <div class="row">
-      <RetroWindow title="things i like" icon="/assets/deco/star.svg" tone="olive">
-        <div class="likes" role="group" aria-label="Things Chloe likes">
+    <section class="split">
+      <dl class="profile enter" style="--i: 3">
+        <div v-for="[key, value] in profileRows" :key="key" class="row">
+          <dt>{{ key }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      </dl>
+
+      <div class="likes enter" style="--i: 4">
+        <div class="likes-head">
+          <h2>things i like</h2>
+          <CoralFrame src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" :size="88" shape="round" />
+        </div>
+        <div class="chips" role="group" aria-label="Things Chloe likes">
           <button
             v-for="(item, index) in interests"
             :key="item.label"
             type="button"
-            class="retro-button"
+            class="chip state-layer"
             :aria-pressed="picked === index"
             @click="picked = index"
           >
+            <MdIcon v-if="picked === index" name="check" :size="18" />
             {{ item.label }}
           </button>
         </div>
-        <p class="caption" aria-live="polite">
-          <img class="pixel" src="/assets/deco/sparkle.svg" alt="" width="14" />
-          {{ interests[picked].caption }}
-        </p>
-      </RetroWindow>
-      <figure class="coral">
-        <img src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" width="120" height="120" />
-        <figcaption>*pat pat*</figcaption>
-      </figure>
-    </div>
+        <Transition name="swap" mode="out-in">
+          <p :key="picked" class="caption" aria-live="polite">{{ interests[picked].caption }}</p>
+        </Transition>
+      </div>
+    </section>
 
-    <RetroWindow title="my toolbox" icon="/assets/deco/shell.svg">
-      <p>languages, tools &amp; a few creative companions:</p>
+    <section class="section">
+      <h2>languages, tools and a few creative companions</h2>
       <ToolGrid />
-    </RetroWindow>
-  </SiteLayout>
+    </section>
+  </AppShell>
 </template>
 
 <style scoped>
 .intro {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
+  display: flex;
   align-items: center;
+  gap: var(--space-6);
 }
 
 .avatar {
-  display: block;
-  border: 3px double var(--ink);
-  padding: 3px;
-  background: var(--sun);
+  flex: none;
+  border-radius: var(--shape-xxl);
+  box-shadow: 0 0 0 6px var(--md-primary-container);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+h1 {
+  font: var(--type-display-l);
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  max-width: 620px;
+  font: var(--type-title-l);
+  color: var(--md-on-surface-variant);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
 }
 
 .profile {
-  width: 100%;
-  border-collapse: collapse;
-  border: 2px solid var(--ink);
-}
-
-caption {
-  margin-bottom: 4px;
-  font: italic bold 15px var(--font-title);
-}
-
-th,
-td {
-  padding: 4px 8px;
-  border: 1px solid var(--olive);
-  text-align: left;
-}
-
-th {
-  width: 30%;
-  background: var(--lemon);
-}
-
-td {
-  background: #fff;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--shape-xl);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  align-items: start;
+  gap: 2px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--md-surface-container);
+}
+
+dt {
+  font: var(--type-label-m);
+  color: var(--md-on-surface-variant);
+}
+
+dd {
+  margin: 0;
+  font: var(--type-body-l);
 }
 
 .likes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--shape-xl);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
-.likes [aria-pressed="true"] {
-  background: var(--honey);
-  box-shadow: var(--bevel-in), 0 0 0 1px var(--ink);
+.likes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+h2 {
+  font: var(--type-headline-s);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--shape-s);
+  font: var(--type-label-l);
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-lowest);
+  box-shadow: inset 0 0 0 1px var(--md-outline-variant);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-standard),
+    padding var(--dur-medium) var(--ease-spring);
+}
+
+.chip[aria-pressed="true"] {
+  padding-left: var(--space-2);
+  color: var(--md-on-primary);
+  background: var(--md-primary);
+  box-shadow: none;
 }
 
 .caption {
-  margin-top: 12px;
-  padding: 8px;
-  border: 1px dashed var(--olive-dark);
-  background: var(--butter);
+  min-height: 3em;
+  font: var(--type-body-l);
 }
 
-.coral {
-  margin: 0;
-  padding: 4px;
-  border: 2px solid var(--ink);
-  background: var(--olive);
-  text-align: center;
-  box-shadow: 4px 4px 0 rgba(43, 33, 8, 0.35);
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity var(--dur-short) var(--ease-standard),
+    translate var(--dur-medium) var(--ease-emphasized-decel);
 }
 
-.coral img {
-  display: block;
-  image-rendering: pixelated;
+.swap-enter-from {
+  opacity: 0;
+  translate: 0 6px;
 }
 
-figcaption {
-  font: bold 11px var(--font-mono);
-  color: var(--cream);
+.swap-leave-to {
+  opacity: 0;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.section h2 {
+  font: var(--type-headline-m);
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {
-  .intro,
-  .row {
-    grid-template-columns: 1fr;
-  }
-
-  .coral {
-    justify-self: center;
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>

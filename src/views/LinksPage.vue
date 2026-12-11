@@ -1,121 +1,134 @@
 <script setup lang="ts">
-import SiteLayout from "../components/SiteLayout.vue";
-import RetroWindow from "../components/RetroWindow.vue";
+import AppShell from "../components/AppShell.vue";
+import CoralFrame from "../components/CoralFrame.vue";
 import CopyHandle from "../components/CopyHandle.vue";
-import BadgeWall from "../components/BadgeWall.vue";
+import MdIcon from "../components/MdIcon.vue";
 import { socialLinks } from "../data/links";
-import { siteBadge } from "../data/badges";
-
-const linkCode = `<a href="${siteBadge.href}"><img src="https://pxotitas.github.io${siteBadge.src}" alt="${siteBadge.alt}" width="88" height="31"></a>`;
 </script>
 
 <template>
-  <SiteLayout current="links">
-    <RetroWindow title="say_hello.txt" icon="/assets/deco/heart.svg">
-      <div class="hello">
-        <img class="coral" src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" width="96" height="96" />
-        <div>
-          <h2>let's make something nice.</h2>
-          <p>for a project, a collab, or just a hello. the fastest way to reach me is Discord:</p>
-          <CopyHandle />
-        </div>
+  <AppShell current="links">
+    <section class="hello">
+      <div class="copy">
+        <h1 class="enter">let's make something nice.</h1>
+        <p class="lead enter" style="--i: 1">for a project, a collab, or just a hello. Discord is the fastest way to reach me.</p>
+        <div class="enter" style="--i: 2"><CopyHandle /></div>
       </div>
-    </RetroWindow>
+      <CoralFrame class="enter" style="--i: 1" src="/assets/coral/coral-pat.gif" alt="Coral Glasses getting a head pat" :size="200" />
+    </section>
 
-    <RetroWindow title="find me elsewhere" icon="/assets/deco/star.svg" tone="olive">
-      <ul class="socials">
-        <li v-for="link in socialLinks" :key="link.name">
-          <a :href="link.href" target="_blank" rel="noreferrer">
-            <img :src="link.icon" alt="" width="28" height="28" />
-            <span><strong>{{ link.name }}</strong><br /><small>{{ link.note }}</small></span>
+    <section class="section">
+      <h2>find me elsewhere</h2>
+      <ul class="list">
+        <li v-for="(link, index) in socialLinks" :key="link.name" class="enter" :style="{ '--i': index + 2 }">
+          <a class="row state-layer" :href="link.href" target="_blank" rel="noreferrer">
+            <span class="logo"><img :src="link.icon" alt="" width="24" height="24" /></span>
+            <span class="main">
+              <span class="title">{{ link.name }}</span>
+              <span class="sub">{{ link.note }}</span>
+            </span>
+            <MdIcon name="arrow_outward" />
           </a>
         </li>
       </ul>
-    </RetroWindow>
-
-    <RetroWindow title="link to me!" icon="/assets/deco/sparkle.svg">
-      <p>want to link my site on yours? grab my button:</p>
-      <p class="mine"><img :src="siteBadge.src" :alt="siteBadge.alt" width="88" height="31" /></p>
-      <label for="link-code">copy this code:</label>
-      <textarea id="link-code" readonly rows="3" :value="linkCode" @focus="($event.target as HTMLTextAreaElement).select()"></textarea>
-    </RetroWindow>
-
-    <RetroWindow title="button collection" icon="/assets/deco/shell.svg" tone="water">
-      <BadgeWall />
-    </RetroWindow>
-  </SiteLayout>
+    </section>
+  </AppShell>
 </template>
 
 <style scoped>
 .hello {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  align-items: center;
-}
-
-.coral {
-  display: block;
-  border: 2px solid var(--ink);
-  background: var(--olive);
-}
-
-.socials {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.socials a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px;
-  color: var(--ink);
+  justify-content: space-between;
+  gap: var(--space-7);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 580px;
+}
+
+h1 {
+  font: var(--type-display-l);
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font: var(--type-title-l);
+  color: var(--md-on-surface-variant);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+h2 {
+  font: var(--type-headline-m);
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: var(--shape-xl);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  color: var(--md-on-surface);
   text-decoration: none;
-  background: var(--butter);
-  box-shadow: var(--bevel-out), 0 0 0 1px var(--ink);
+  background: var(--md-surface-container);
 }
 
-.socials a:visited {
-  color: var(--ink);
+.logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--shape-full);
+  background: #fffdf7;
 }
 
-.socials a:hover {
-  background: var(--sun);
-}
-
-.socials img {
+.logo img {
   object-fit: contain;
 }
 
-.mine {
-  text-align: center;
+.main {
+  flex: 1;
+  display: grid;
 }
 
-label {
-  font-weight: bold;
+.title {
+  font: var(--type-title-m);
 }
 
-textarea {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  padding: 6px;
-  font: 11px var(--font-mono);
-  color: var(--ink);
-  background: #fff;
-  border: 2px inset var(--olive);
-  resize: vertical;
+.sub {
+  font: var(--type-body-m);
+  color: var(--md-on-surface-variant);
 }
 
-@media (max-width: 560px) {
+.row > :last-child {
+  color: var(--md-on-surface-variant);
+  transition: translate var(--dur-medium) var(--ease-spring);
+}
+
+.row:hover > :last-child {
+  translate: 2px -2px;
+}
+
+@media (max-width: 720px) {
   .hello {
-    grid-template-columns: 1fr;
-    justify-items: center;
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 }
 </style>

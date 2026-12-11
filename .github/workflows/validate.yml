@@ -21,21 +21,13 @@ jobs:
           cache: npm
       - name: install dependencies
         run: npm ci
-      - name: build and generate SEO pages
+      - name: build
         run: npm run build
-      - name: verify React output and SEO pages
+      - name: verify pages
         run: |
-          output=dist/pxotitas-portfolio/browser
-          test -s "$output/index.html"
-          test -s "$output/assets/favicon.svg"
-          test -s "$output/assets/favicon.png"
-          test -s "$output/projects/index.html"
-          test -s "$output/gallery/index.html"
-          test -s "$output/about/index.html"
-          test -s "$output/contact/index.html"
-          test -s "$output/sitemap.xml"
-          test -s "$output/assets/sf-pro.woff"
-          grep -q 'name="description"' "$output/index.html"
-          grep -q 'application/ld+json' "$output/index.html"
-          grep -q "BrainShake" "$output/projects/index.html"
-          grep -q "Jolyne" "$output/gallery/index.html"
+          for page in "" about/ projects/ aquarium/ links/; do
+            test -s "dist/${page}index.html"
+            grep -q 'name="description"' "dist/${page}index.html"
+          done
+          test -s dist/sitemap.xml
+          test -s dist/assets/coral/coral-glasses.gif

@@ -1,0 +1,26 @@
+:root {
+  --cream: #fffdf0;
+  --butter: #fff6c7;
+  --lemon: #ffec8a;
+  --sun: #ffd84d;
+  --honey: #f2b705;
+  --mustard: #c99400;
+  --olive: #8f8a55;
+  --olive-dark: #5c5830;
+  --ink: #2b2108;
+  --ink-soft: #5a4a1a;
+  --link: #0b3fb3;
+  --link-visited: #7a1fa2;
+  --hot: #d4145a;
+  --water-top: #8fd8ff;
+  --water-bottom: #2f7fc1;
+  --sand: #f3d98a;
+
+  --font-body: Verdana, Tahoma, Geneva, sans-serif;
+  --font-title: Georgia, "Times New Roman", serif;
+  --font-mono: "Courier New", Courier, monospace;
+
+  --bevel-out: inset -2px -2px 0 var(--olive-dark), inset 2px 2px 0 #fff;
+  --bevel-in: inset 2px 2px 0 var(--olive-dark), inset -2px -2px 0 #fff;
+  --cursor: url("/assets/deco/cursor.svg") 0 0, auto;
+}

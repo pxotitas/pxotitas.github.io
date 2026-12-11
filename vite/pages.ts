@@ -1,1 +1,1 @@
-export const pages = ["home", "about", "projects", "links"] as const;
+export const pages = ["home", "projects", "blog", "links"] as const;

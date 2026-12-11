@@ -3,6 +3,7 @@ import AppShell from "../components/AppShell.vue";
 import MorphShape from "../components/MorphShape.vue";
 import CopyHandle from "../components/CopyHandle.vue";
 import MdIcon from "../components/MdIcon.vue";
+import DiscordPresence from "../components/DiscordPresence.vue";
 import { socialLinks } from "../data/links";
 </script>
 
@@ -13,6 +14,7 @@ import { socialLinks } from "../data/links";
         <h1 class="enter">let's make something nice.</h1>
         <p class="lead enter" style="--i: 1">for a project, a collab, or just a hello. Discord is the fastest way to reach me.</p>
         <div class="enter" style="--i: 2"><CopyHandle /></div>
+        <DiscordPresence class="enter presence-card" style="--i: 3" />
       </div>
       <MorphShape class="enter" style="--i: 1" src="/assets/contact-pat.gif" alt="a hand patting someone on the head" :size="220" :ring="6" />
     </section>
@@ -53,6 +55,11 @@ import { socialLinks } from "../data/links";
 h1 {
   font: var(--type-display-l);
   letter-spacing: -0.01em;
+}
+
+.presence-card {
+  width: min(420px, 100%);
+  margin-top: var(--space-2);
 }
 
 .lead {

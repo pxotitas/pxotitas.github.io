@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MdIcon from "./MdIcon.vue";
 import MorphShape from "./MorphShape.vue";
+import ThemeToggle from "./ThemeToggle.vue";
 import { navItems, type PageId } from "../data/nav";
 
 defineProps<{ current: PageId }>();
@@ -21,6 +22,9 @@ defineProps<{ current: PageId }>();
         </a>
       </li>
     </ul>
+    <div class="bottom">
+      <ThemeToggle />
+    </div>
   </nav>
 </template>
 
@@ -35,7 +39,10 @@ defineProps<{ current: PageId }>();
   gap: var(--space-6);
   width: 96px;
   padding: var(--space-5) 0;
-  view-transition-name: rail;
+}
+
+.bottom {
+  margin-top: auto;
 }
 
 .avatar {
@@ -153,6 +160,12 @@ ul {
 
   .item {
     min-width: 64px;
+  }
+
+  .bottom {
+    margin: 0 0 0 var(--space-2);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--md-outline-variant);
   }
 }
 </style>

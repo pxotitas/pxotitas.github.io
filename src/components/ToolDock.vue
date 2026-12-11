@@ -49,6 +49,7 @@ const caption = computed(() => (active.value >= 0 ? `${tools[active.value].name}
 }
 
 .dock {
+  position: relative;
   display: flex;
   align-items: flex-end;
   gap: var(--space-3);
@@ -74,7 +75,7 @@ const caption = computed(() => (active.value >= 0 ? `${tools[active.value].name}
   width: 100%;
   height: 100%;
   border-radius: var(--shape-m);
-  background: var(--md-surface-container);
+  background: #f6f0e3;
   transition: background-color var(--dur-short) var(--ease-standard);
 }
 
@@ -87,7 +88,7 @@ const caption = computed(() => (active.value >= 0 ? `${tools[active.value].name}
 
 .item.active .icon,
 .item:focus-visible .icon {
-  background: var(--md-primary-container);
+  background: #ffdf9c;
 }
 
 .item.active img,

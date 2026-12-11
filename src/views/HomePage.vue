@@ -4,6 +4,10 @@ import MdButton from "../components/MdButton.vue";
 import MorphShape from "../components/MorphShape.vue";
 import SocialDock from "../components/SocialDock.vue";
 import HighlightGrid from "../components/HighlightGrid.vue";
+import SpinningShape from "../components/SpinningShape.vue";
+import ProfileList from "../components/ProfileList.vue";
+import LikesCard from "../components/LikesCard.vue";
+import ToolDock from "../components/ToolDock.vue";
 </script>
 
 <template>
@@ -27,6 +31,28 @@ import HighlightGrid from "../components/HighlightGrid.vue";
     <section class="section">
       <h2>things i've made</h2>
       <HighlightGrid />
+    </section>
+
+    <section id="about" class="section">
+      <div class="intro">
+        <SpinningShape src="/assets/avatar.jpg" alt="Chloe's avatar" :size="148" />
+        <div class="intro-copy">
+          <h2 class="big">curious by default.</h2>
+          <p class="lead">
+            i'm Chloe. i build mods and useful little tools with Java, Kotlin, Go and Rust, and i'm part of
+            <a href="https://edonme.dev" target="_blank" rel="noreferrer">EdonMe Studios</a>.
+          </p>
+        </div>
+      </div>
+      <div class="split">
+        <ProfileList />
+        <LikesCard />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>languages, tools and a few creative companions</h2>
+      <ToolDock />
     </section>
   </AppShell>
 </template>
@@ -77,6 +103,29 @@ h2 {
   font: var(--type-headline-m);
 }
 
+.intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.intro-copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.big {
+  font: var(--type-display-l);
+  letter-spacing: -0.01em;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
 @media (max-width: 860px) {
   .hero {
     flex-direction: column-reverse;
@@ -85,6 +134,17 @@ h2 {
 
   .hero :deep(.morph) {
     --size: 220px !important;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>

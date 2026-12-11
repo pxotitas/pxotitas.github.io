@@ -1,6 +1,8 @@
 import type { HtmlTagDescriptor, Plugin } from "vite";
 
 const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "meta", attrs, injectTo: "head-prepend" });
+const bootScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem("pxotitas:theme")==="dark")d.dataset.theme="dark";if(sessionStorage.getItem("pxotitas:curtain")){d.classList.add("curtain-pending");sessionStorage.removeItem("pxotitas:curtain")}}catch(e){}})();`;
+
 const link = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "link", attrs, injectTo: "head" });
 
 export function sharedHead(): Plugin {
@@ -19,6 +21,7 @@ export function sharedHead(): Plugin {
         meta({ property: "og:type", content: "website" }),
         meta({ property: "og:image", content: "https://pxotitas.github.io/assets/avatar.jpg" }),
         meta({ name: "twitter:card", content: "summary" }),
+        { tag: "script", children: bootScript, injectTo: "head-prepend" },
         link({ rel: "icon", type: "image/svg+xml", href: "/assets/favicon.svg" }),
         link({ rel: "icon", type: "image/png", sizes: "256x256", href: "/assets/favicon.png" }),
       ];

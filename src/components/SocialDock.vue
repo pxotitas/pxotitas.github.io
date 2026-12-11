@@ -20,6 +20,7 @@ const { active } = useDockMagnify(dock, { maxScale: 0.45, reach: 140, spread: 40
 
 <style scoped>
 .socials {
+  position: relative;
   display: flex;
   align-items: flex-end;
   gap: var(--space-2);

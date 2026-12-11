@@ -1,6 +1,6 @@
 # pxotitas' homepage
 
-Personal site of Chloe (pxotitas). Material 3 in yellow tones, with Coral Glasses GIFs as the little webcore touch.
+Personal site of Chloe (pxotitas). Material 3 in yellow tones
 
 ## Stack
 

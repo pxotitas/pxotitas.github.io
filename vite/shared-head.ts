@@ -19,7 +19,7 @@ export function sharedHead(): Plugin {
         meta({ name: "google-site-verification", content: "y88Zn5kE9Eu9eoB1YiocpWElPinctfPplbSb_jkvD0E" }),
         meta({ property: "og:site_name", content: "pxotitas" }),
         meta({ property: "og:type", content: "website" }),
-        meta({ property: "og:image", content: "https://pxotitas.github.io/assets/avatar.jpg" }),
+        meta({ property: "og:image", content: "https://github.com/pxotitas.png?size=512" }),
         meta({ name: "twitter:card", content: "summary" }),
         { tag: "script", children: bootScript, injectTo: "head-prepend" },
         link({ rel: "icon", type: "image/svg+xml", href: "/assets/favicon.svg" }),

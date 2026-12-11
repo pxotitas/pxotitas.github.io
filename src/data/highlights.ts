@@ -11,7 +11,7 @@ export const mercurizer = {
   name: "Mercurizer",
   blurb:
     "a Sodium addon for Fabric that makes Minecraft run smoother on low-end PCs, laptops, integrated graphics and phones. it works alongside Sodium, not instead of it.",
-  credit: "made with Zellior at EdonMe",
+  credit: "made by pxotitas (me), Zellior and EdonMe",
   stack: "Java · Fabric · Sodium addon",
   logo: "/assets/projects/mercurizer.webp",
   modrinth: "https://modrinth.com/mod/mercurizer",
